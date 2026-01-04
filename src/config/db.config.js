@@ -2,9 +2,9 @@ const mongoose = require("mongoose");
 async function connection() {
   try {
     await mongoose.connect(process.env.MONGODBURL);
-    Console.log("DB CONNECTED");
+    console.log("connected");
   } catch (error) {
-    console.error("db not connected");
+    console.error("db not connected", error.message);
   }
 }
 module.exports = connection;
